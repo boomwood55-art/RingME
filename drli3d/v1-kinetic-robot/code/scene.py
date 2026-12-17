@@ -6,8 +6,9 @@ from mathutils import Vector, Euler
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEX = os.path.join(HERE, "tex")
 ASSETS = os.path.join(os.path.dirname(HERE), "assets")
-FPS = 30
-END_T = 47.0
+FPS = int(os.environ.get("FPS", 30))
+TIMING = json.load(open(os.environ["TIMING"])) if os.environ.get("TIMING") else None
+END_T = TIMING["END_T"] if TIMING else 47.0
 RX, RY = 540, 960
 
 def F(t):  # seconds -> frame
@@ -397,17 +398,20 @@ T = dict(build=4.08, esp=6.16, brain=8.28, ble=9.92, motors=11.84, side=12.4, dr
          power=19.04, volt=20.24, wire=22.28, p=23.28, g=23.88, s=24.48, letgo=25.44, tips=26.8, crash=27.76,
          rewind=28.92, mpu=30.88, tilt=34.72, lean=36.84, drive=37.92, catch=39.0, watch=40.03,
          letgo2=40.88, wobble=41.44, stands=43.6, end=44.3)
+if TIMING: T = TIMING["T"]
 
 home = {o: tuple(o.location) for o in (esp, drv, bat, mpu, motors, wheelL, wheelR)}
 BODY_DOWN = -0.0115  # body resting on mat while wheels are off (stick bottom on mat)
 
 # Hook 0-4: fully built, balancing with micro-wobble and tiny drive.
+HK = T["build"] / 4.08
 for t, a, y in [(0, 2.0, 0), (0.6, -2.5, -0.004), (1.3, 1.8, 0.002), (2.0, -1.2, -0.002), (2.8, 0.8, 0.001), (3.6, -0.6, 0), (4.08, 0, 0)]:
+    t = t * HK
     kf(body, t, rot=(math.radians(a), 0, 0))
     kf(root, t, loc=(0, y, AX))
 for w in (wheelL, wheelR):
     for t, a in [(0, 0), (0.6, -0.3), (1.3, 0.15), (2.0, -0.15), (2.8, 0.05), (4.08, 0)]:
-        kf(w, t, rot=(a, 0, 0))
+        kf(w, t * HK, rot=(a, 0, 0))
 
 # "Let's build it": everything flies apart and the bare chassis drops to the mat.
 tb = T["build"] + 0.15
@@ -492,12 +496,13 @@ kf(mpu, T["mpu"] - 0.21, loc=(home[mpu][0], home[mpu][1], home[mpu][2] + 0.1))
 drop_in(mpu, T["mpu"] - 0.2, home[mpu], height=0.1)
 
 # Feels every tilt: small balanced rocking
-for t, a in [(33.6, 0), (34.2, 4), (34.8, -4), (35.4, 3), (36.0, -2.5), (36.6, 0)]:
-    kf(body, t, rot=(math.radians(a), 0, 0))
+TR = T["tilt"] - 1.12
+for t, a in [(0, 0), (0.6, 4), (1.2, -4), (1.8, 3), (2.4, -2.5), (3.0, 0)]:
+    kf(body, TR + t, rot=(math.radians(a), 0, 0))
 wbase = -12.0 - 9 * math.pi
 for w in (wheelL, wheelR):
-    for t, a in [(33.6, 0), (34.2, 0.12), (34.8, -0.12), (35.4, 0.08), (36.0, -0.06), (36.6, 0)]:
-        kf(w, t, rot=(wbase + a, 0, 0))
+    for t, a in [(0, 0), (0.6, 0.12), (1.2, -0.12), (1.8, 0.08), (2.4, -0.06), (3.0, 0)]:
+        kf(w, TR + t, rot=(wbase + a, 0, 0))
 
 # Leaning forward -> drive wheels forward to catch it
 kf(root, T["lean"] - 0.1, loc=(0, 0, AX))
@@ -517,7 +522,8 @@ wb2 = wbase + 0.045 / WR
 kf(root, T["watch"], loc=(0, -0.045, AX))
 kf(body, T["watch"], rot=(0, 0, 0))
 kf(body, T["letgo2"], rot=(math.radians(16), 0, 0))
-seq = [(41.25, -10, -0.060), (41.65, 7, -0.040), (42.05, -4.5, -0.055), (42.45, 2.5, -0.045), (42.85, -1.2, -0.050), (43.3, 0.4, -0.047), (43.7, 0, -0.048)]
+L2 = T["letgo2"]
+seq = [(L2 + 0.37, -10, -0.060), (L2 + 0.77, 7, -0.040), (L2 + 1.17, -4.5, -0.055), (L2 + 1.57, 2.5, -0.045), (L2 + 1.97, -1.2, -0.050), (L2 + 2.42, 0.4, -0.047), (L2 + 2.82, 0, -0.048)]
 kf(root, T["letgo2"], loc=(0, -0.045, AX))
 for w in (wheelL, wheelR):
     kf(w, T["letgo2"], rot=(wb2, 0, 0))
@@ -542,19 +548,19 @@ cam_d.dof.aperture_fstop = 4.0
 cam_d.clip_start = 0.005
 
 SHOTS = [  # (t_start, t_end, cam_from, cam_to, tgt_from, tgt_to, lens_from, lens_to, fstop)
-    (0.0, 4.0, (0.10, -0.66, 0.36), (0.07, -0.44, 0.22), (0.0, 0.08, 0.12), (0.0, 0.0, 0.07), 32, 36, 5.6),
-    (4.0, 5.3, (0.07, -0.44, 0.22), (0.16, -0.30, 0.20), (0.0, 0.0, 0.07), (0.0, 0.0, 0.05), 36, 36, 5.6),
-    (5.3, 10.85, (0.09, -0.24, 0.17), (0.05, -0.18, 0.14), (0.0, 0.0, 0.065), (0.0, 0.0, 0.07), 50, 50, 4.5),
-    (10.85, 13.85, (-0.22, -0.26, 0.13), (-0.14, -0.28, 0.11), (0.0, 0.0, 0.04), (0.0, 0.0, 0.05), 40, 40, 4.5),
-    (13.85, 19.0, (0.11, -0.19, 0.08), (0.07, -0.17, 0.07), (0.0, 0.0, 0.04), (0.0, 0.0, 0.045), 50, 50, 4.0),
-    (19.0, 22.25, (0.20, 0.26, 0.17), (0.13, 0.27, 0.15), (0.0, 0.0, 0.065), (0.0, 0.0, 0.07), 40, 40, 4.5),
-    (22.25, 25.05, (-0.13, -0.25, 0.21), (-0.09, -0.22, 0.18), (0.0, 0.0, 0.065), (0.0, 0.0, 0.06), 40, 40, 4.5),
-    (25.05, 29.95, (0.44, -0.34, 0.17), (0.38, -0.30, 0.15), (0.0, -0.02, 0.05), (0.0, -0.02, 0.05), 38, 40, 5.6),
-    (29.95, 33.65, (0.08, -0.14, 0.23), (0.06, -0.12, 0.20), (0.0, 0.0, 0.11), (0.0, 0.0, 0.11), 45, 45, 4.0),
-    (33.65, 36.85, (0.0, -0.31, 0.11), (0.03, -0.27, 0.10), (0.0, 0.0, 0.07), (0.0, 0.0, 0.07), 45, 45, 4.5),
-    (36.85, 40.0, (0.33, -0.08, 0.09), (0.31, -0.15, 0.08), (0.0, -0.01, 0.05), (0.0, -0.045, 0.05), 38, 38, 5.0),
-    (40.0, 44.3, (0.13, -0.58, 0.27), (0.08, -0.46, 0.20), (0.0, -0.03, 0.09), (0.0, -0.045, 0.07), 34, 36, 5.6),
-    (44.3, 47.0, (0.08, -0.46, 0.20), (0.22, -1.05, 0.78), (0.0, -0.045, 0.07), (0.0, 0.15, 0.10), 36, 30, 8.0),
+    (0.0, T["build"] - 0.08, (0.10, -0.66, 0.36), (0.07, -0.44, 0.22), (0.0, 0.08, 0.12), (0.0, 0.0, 0.07), 32, 36, 5.6),
+    (T["build"] - 0.08, T["esp"] - 0.86, (0.07, -0.44, 0.22), (0.16, -0.30, 0.20), (0.0, 0.0, 0.07), (0.0, 0.0, 0.05), 36, 36, 5.6),
+    (T["esp"] - 0.86, T["motors"] - 0.99, (0.09, -0.24, 0.17), (0.05, -0.18, 0.14), (0.0, 0.0, 0.065), (0.0, 0.0, 0.07), 50, 50, 4.5),
+    (T["motors"] - 0.99, T["driver"] - 1.51, (-0.22, -0.26, 0.13), (-0.14, -0.28, 0.11), (0.0, 0.0, 0.04), (0.0, 0.0, 0.05), 40, 40, 4.5),
+    (T["driver"] - 1.51, T["power"] - 0.04, (0.11, -0.19, 0.08), (0.07, -0.17, 0.07), (0.0, 0.0, 0.04), (0.0, 0.0, 0.045), 50, 50, 4.0),
+    (T["power"] - 0.04, T["wire"] - 0.03, (0.20, 0.26, 0.17), (0.13, 0.27, 0.15), (0.0, 0.0, 0.065), (0.0, 0.0, 0.07), 40, 40, 4.5),
+    (T["wire"] - 0.03, T["letgo"] - 0.39, (-0.13, -0.25, 0.21), (-0.09, -0.22, 0.18), (0.0, 0.0, 0.065), (0.0, 0.0, 0.06), 40, 40, 4.5),
+    (T["letgo"] - 0.39, T["rewind"] + 1.03, (0.44, -0.34, 0.17), (0.38, -0.30, 0.15), (0.0, -0.02, 0.05), (0.0, -0.02, 0.05), 38, 40, 5.6),
+    (T["rewind"] + 1.03, T["tilt"] - 1.07, (0.08, -0.14, 0.23), (0.06, -0.12, 0.20), (0.0, 0.0, 0.11), (0.0, 0.0, 0.11), 45, 45, 4.0),
+    (T["tilt"] - 1.07, T["lean"] + 0.01, (0.0, -0.31, 0.11), (0.03, -0.27, 0.10), (0.0, 0.0, 0.07), (0.0, 0.0, 0.07), 45, 45, 4.5),
+    (T["lean"] + 0.01, T["watch"] - 0.03, (0.33, -0.08, 0.09), (0.31, -0.15, 0.08), (0.0, -0.01, 0.05), (0.0, -0.045, 0.05), 38, 38, 5.0),
+    (T["watch"] - 0.03, T["end"], (0.13, -0.58, 0.27), (0.08, -0.46, 0.20), (0.0, -0.03, 0.09), (0.0, -0.045, 0.07), 34, 36, 5.6),
+    (T["end"], END_T, (0.08, -0.46, 0.20), (0.22, -1.05, 0.78), (0.0, -0.045, 0.07), (0.0, 0.15, 0.10), 36, 30, 8.0),
 ]
 for i, (t0, t1, c0, c1, g0, g1, l0, l1, fs) in enumerate(SHOTS):
     f0, f1 = F(t0), F(t1) - 1
@@ -628,7 +634,7 @@ sc.view_settings.exposure = 0.0
 r.image_settings.file_format = "JPEG"
 r.image_settings.quality = 94
 r.use_persistent_data = True
-r.filepath = os.path.join(HERE, "frames", "f_")
+r.filepath = os.path.join(os.environ.get("OUTDIR", os.path.join(HERE, "frames")), "f_")
 
 # export timing for the 2D overlay/audio stage
 json.dump({"T": T, "fps": FPS, "end": END_T, "shots": [s[:2] for s in SHOTS]}, open(os.path.join(HERE, "timeline.json"), "w"))
@@ -637,7 +643,7 @@ args = sys.argv
 if "--test" in args:
     for a in args[args.index("--test") + 1].split(","):
         sc.frame_set(F(float(a)))
-        r.filepath = os.path.join(HERE, "test", f"t_{a}.jpg")
+        r.filepath = os.path.join(HERE, os.environ.get("TESTDIR", "test"), f"t_{a}.jpg")
         bpy.ops.render.render(write_still=True)
 if "--save" in args:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "scene.blend"))

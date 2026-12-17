@@ -59,7 +59,7 @@ bot = box("bottom_plate", (0.05, 0.115, 0.005), (0, 0, 0.0055), M["carbon"], fr,
 MP = [(0.08, 0.08), (-0.08, 0.08), (0.08, -0.08), (-0.08, -0.08)]
 for i, (x, y) in enumerate(MP):
     L = math.hypot(x, y)
-    a = box(f"arm{i}", (L, 0.018, 0.005), (x / 2, y / 2, 0.0055), M["carbon"], fr, bevel=0.0012)
+    a = box(f"arm{i}", (L, 0.018, 0.0046), (x / 2, y / 2, 0.0054 + 0.0003 * (i % 2)), M["carbon"], fr, bevel=0.0012)
     a.rotation_euler = (0, 0, math.atan2(y, x)); uv_tile(a)
     m = cyl(f"mount{i}", 0.0165, 0.005, (x, y, 0.0055), M["carbon"], parent=fr, bevel=0.001)
     uv_tile(m)
@@ -175,8 +175,9 @@ hroot, hmesh = import_glb(os.path.join(ASSETS, "cb95d1e8425947e8a03be665de6e6e2c
 hroot.parent = None
 recolor_motor(hmesh)
 for o in [hroot] + list(hroot.children_recursive): o.hide_render = True
-for i in range(2):
-    cyl(f"hero_screw{i}", 0.0022, 0.022, (0.12 + 0.015 * i, -0.13, 0.002), M["steel"], rot=(0, math.radians(90), math.radians(20 * i)), verts=12)
+hero_screw = cyl("hero_screw", 0.0024, 0.03, (0.085, -0.1, 0.02), M["steel"], rot=(0, math.radians(90), 0), verts=16)
+cyl("hero_screw_head", 0.0045, 0.003, (0, 0, -0.016), M["steel"], parent=hero_screw, verts=16)
+hero_screw.hide_render = True
 
 # ---------------------------------------------------------------- stills
 cam_d = bpy.data.cameras.new("Cam"); cam = bpy.data.objects.new("Cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
@@ -205,6 +206,18 @@ sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Base Con
 r.image_settings.file_format = "JPEG"; r.image_settings.quality = 94
 
 args = sys.argv
+if "--render" in args or "--atest" in args:
+    exec(open(os.path.join(HERE, "anim_b.py")).read())
+if "--atest" in args:
+    for a in args[args.index("--atest") + 1].split(","):
+        sc.frame_set(F(float(a)))
+        r.filepath = os.path.join(HERE, os.environ.get("TESTDIR", "test"), f"a_{a}.jpg")
+        bpy.ops.render.render(write_still=True)
+if "--render" in args:
+    s0, e0 = [int(x) for x in args[args.index("--render") + 1].split("-")]
+    sc.frame_start, sc.frame_end = s0, e0
+    r.filepath = os.path.join(os.environ.get("OUTDIR", os.path.join(HERE, "frames")), "f_")
+    bpy.ops.render.render(animation=True)
 if "--still" in args:
     for n in [int(x) for x in args[args.index("--still") + 1].split(",")]:
         names, cl, tl, lens, fs = STILLS[n]
