@@ -112,3 +112,5 @@ bash drli3d/fetch_assets.sh                                  # Sketchfab models 
 ## Changelog
 - 2026-12-17: First version. Three variants made from two reference videos (an "Edge Tech Lab"-style
   kinetic short and a "Blueprint"-style how-to short). Waiting for the user's performance feedback.
+- 2026-12-17: Captions must break at sentence ends. Keep punctuation in words.json (re-attach it from the script if the TTS strips it), or chunks run across sentences ("NEVER FALLS LET'S").
+- 2026-12-17: Added `finalize.sh` flow: compose, then copy the video, 8 stills and code into the version folder, then rebuild the PDF.
