@@ -60,7 +60,9 @@ bash drli3d/fetch_assets.sh                                  # Sketchfab models 
 - **Sketchfab:** the API token is injected by the environment proxy (`Authorization: Token …`). Download with
   `GET /v3/models/{uid}/download`, then fetch the `glb.url`. Use CC-BY models only, and credit them in the description.
   **Never use weapon or military drone models.** Many "FPV drone" uploads carry warheads, so build the drone procedurally (`scene_b.py`).
-- **ElevenLabs:** voice "Ethan – Energetic YouTube Narrator" `uB5dGadiIOtRLnqbQl9M`, model `eleven_v4`, 1 take.
+- **ElevenLabs (LOCKED, the DrLi3d channel voice; the user approved it on 2026-12-18):** voice **"Ethan – Energetic YouTube Narrator"**,
+  voice_id `uB5dGadiIOtRLnqbQl9M`, model `eleven_v4`, default speed, 1 take. Use it for every DrLi3d video.
+  Don't swap or redesign it unless the user asks. A full 45–80 s script costs about 600–1,100 credits, so check the balance first.
   The prompt starts with `[excited, fast-paced]` (v1) or `[calm, clear, confident]` (v2, v3).
   It costs about 1 credit per character (a 44 s v1 script was 633 credits). **Check the balance first** with `estimate_only`.
   When the result has `words`, save them as `words.json`. If not, run `align.py`.
@@ -110,6 +112,8 @@ bash drli3d/fetch_assets.sh                                  # Sketchfab models 
   Keep the losing variants' folders; they're the record of what was tested.
 
 ## Changelog
+- 2026-12-18: **The user picked V1 (kinetic robot) and V2 (blueprint drone)** and is posting both. V3 is dropped as a style.
+  Both V1 and V2 are approved presets; the next video picks one of them. The Ethan voice is locked as the channel voice.
 - 2026-12-17: First version. Three variants made from two reference videos (an "Edge Tech Lab"-style
   kinetic short and a "Blueprint"-style how-to short). Waiting for the user's performance feedback.
 - 2026-12-17: Captions must break at sentence ends. Keep punctuation in words.json (re-attach it from the script if the TTS strips it), or chunks run across sentences ("NEVER FALLS LET'S").
