@@ -114,3 +114,4 @@ bash drli3d/fetch_assets.sh                                  # Sketchfab models 
   kinetic short and a "Blueprint"-style how-to short). Waiting for the user's performance feedback.
 - 2026-12-17: Captions must break at sentence ends. Keep punctuation in words.json (re-attach it from the script if the TTS strips it), or chunks run across sentences ("NEVER FALLS LET'S").
 - 2026-12-17: Added `pipeline.sh` (resumable after a container restart: renders from the first missing frame) + `finalize.sh` flow: compose, then copy the video, 8 stills and code into the version folder, then rebuild the PDF.
+- 2026-12-18: All three videos rendered and filed (v1 47 s, v3 46 s, v2 80.6 s; all about -14.5 LUFS). Cycles CPU at 540x960 runs about 7 s per frame, so the three took about 9 h in total. The container restarted twice; pipeline.sh resumed each time without losing frames.
