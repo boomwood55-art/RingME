@@ -86,3 +86,4 @@ frame, so it is safe to stop and start again.
 
 ## Changelog
 - 2026-12-18: Created from the PLA car-heat reel. Hook used: "Printed solid. One Dubai afternoon later... it folded."
+- 2026-12-18: Fix: render frame by frame (`frame_set` + still). With bpy as a module, `render(animation=True)` saved frame 1 for every frame. Fix: the thermal sweep crashed before 3.55 s. Always check a contact sheet of the draft before sending.

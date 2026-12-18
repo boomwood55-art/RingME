@@ -497,9 +497,13 @@ if "--test" in args:
         bpy.ops.render.render(write_still=True)
 if "--render" in args:
     s0, e0 = [int(x) for x in args[args.index("--render") + 1].split("-")]
-    sc.frame_start, sc.frame_end = s0, e0
-    r.filepath = os.path.join(os.environ.get("OUTDIR", os.path.join(HERE, "frames")), "f_")
-    bpy.ops.render.render(animation=True)
+    # frame by frame: with bpy as a module, render(animation=True) does not re-evaluate the animation per frame
+    # (every frame came out as frame 1), so set each frame and render a still.
+    od = os.environ.get("OUTDIR", os.path.join(HERE, "frames"))
+    for fr in range(s0, e0 + 1, int(os.environ.get("STEP", "1"))):
+        sc.frame_set(fr)
+        r.filepath = os.path.join(od, f"f_{fr:04d}.jpg")
+        bpy.ops.render.render(write_still=True)
 if "--anchors" in args:
     from bpy_extras.object_utils import world_to_camera_view
     parts = {"pla": "PLA_cradle", "x20": "X20_j1", "x100": "X100_j1", "thermo": "th_lcd", "petg": "PETG_cradle",

@@ -137,7 +137,7 @@ def thermal(img, heat=0.5, sweep=None):
     col = IRON[i] * (1 - f) + IRON[np.minimum(i + 1, len(IRON) - 1)] * f
     out = Image.fromarray(col.astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
     if sweep is not None:   # reveal from left to right
-        m = Image.new("L", img.size, 0); ImageDraw.Draw(m).rectangle([0, 0, int(img.width * sweep), img.height], fill=255)
+        m = Image.new("L", img.size, 0); ImageDraw.Draw(m).rectangle([0, 0, max(0, int(img.width * sweep)), img.height], fill=255)
         out = Image.composite(out, img, m)
     return out
 def thermal_hud(im, hi="75°C", lo="25°C"):
@@ -186,7 +186,7 @@ def draw(im, t):
             kinetic_caption(im, [w.rstrip(".,") for w in ws], act, cols, y=Y_CAP)
 
 def grade(img, t):
-    if 3.5 <= t < 5.5: return thermal(img, heat=0.55, sweep=min(1.0, (t - 3.55) / 0.6)), "th"
+    if 3.5 <= t < 5.5: return thermal(img, heat=0.55, sweep=max(0.0, min(1.0, (t - 3.55) / 0.6))), "th"
     if 8.5 <= t < 10.5: return img, "xr"
     if 10.5 <= t < 12.0: return thermal(img, heat=0.15 + 0.35 * (t - 10.5) / 1.5), "th"
     if 12.0 <= t < 13.5: return img, "xr"
