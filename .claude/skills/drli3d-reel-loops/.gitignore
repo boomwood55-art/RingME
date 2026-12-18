@@ -1,0 +1,8 @@
+assets/
+venv/
+code/frames*/
+code/out/
+code/test/
+code/anchors.json
+code/timeline_pla.json
+code/tex/
