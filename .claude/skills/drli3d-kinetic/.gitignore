@@ -1,0 +1,6 @@
+code/tex/
+code/__pycache__/
+code/timeline.json
+assets/
+videos/*/frames/
+videos/*/out/

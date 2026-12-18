@@ -1,0 +1,353 @@
+{
+ "name": "v1_robot",
+ "fps": 30,
+ "end": 47.0,
+ "frames": "frames",
+ "voice": "voice.mp3",
+ "words": "words.json",
+ "hook_type": "impossible-claim",
+ "hook": "This robot stands on just two wheels... and it never falls. Let's build it.",
+ "T": {
+  "build": 4.08,
+  "esp": 6.16,
+  "brain": 8.28,
+  "ble": 9.92,
+  "motors": 11.84,
+  "side": 12.4,
+  "driver": 15.36,
+  "speed": 18.32,
+  "power": 19.04,
+  "volt": 20.24,
+  "wire": 22.28,
+  "p": 23.28,
+  "g": 23.88,
+  "s": 24.48,
+  "letgo": 25.44,
+  "tips": 26.8,
+  "crash": 27.76,
+  "rewind": 28.92,
+  "mpu": 30.88,
+  "tilt": 34.72,
+  "lean": 36.84,
+  "drive": 37.92,
+  "catch": 39.0,
+  "watch": 40.03,
+  "letgo2": 40.88,
+  "wobble": 41.44,
+  "stands": 43.6,
+  "end": 44.3
+ },
+ "cuts": [
+  4.0,
+  5.3,
+  10.85,
+  13.85,
+  19.0,
+  22.25,
+  25.05,
+  29.950000000000003,
+  33.65,
+  36.85,
+  40.0,
+  44.3
+ ],
+ "sfx": [
+  [
+   "whoosh_up",
+   4.23
+  ],
+  [
+   "pop",
+   6.36
+  ],
+  [
+   "pop",
+   12.75
+  ],
+  [
+   "pop",
+   12.8
+  ],
+  [
+   "pop",
+   15.459999999999999
+  ],
+  [
+   "whir",
+   18.12,
+   19.24
+  ],
+  [
+   "slide",
+   19.24
+  ],
+  [
+   "click",
+   19.79
+  ],
+  [
+   "zip",
+   23.130000000000003
+  ],
+  [
+   "zip",
+   23.73
+  ],
+  [
+   "zip",
+   24.330000000000002
+  ],
+  [
+   "crash",
+   27.71
+  ],
+  [
+   "rewind",
+   28.92,
+   29.82
+  ],
+  [
+   "pop",
+   30.88
+  ],
+  [
+   "whir",
+   37.92,
+   39.4
+  ],
+  [
+   "whir",
+   40.88,
+   43.68
+  ],
+  [
+   "ding",
+   43.9
+  ]
+ ],
+ "labels": [
+  [
+   0.0,
+   4.0,
+   "SMALLER THAN A MUG",
+   null,
+   "orange"
+  ],
+  [
+   6.0,
+   10.9,
+   "ESP32",
+   "THE BRAIN",
+   "orange"
+  ],
+  [
+   8.9,
+   10.9,
+   "ESP32",
+   "TALKS TO YOUR PHONE · BLUETOOTH",
+   "orange"
+  ],
+  [
+   11.8,
+   13.85,
+   "2 × N20 GEAR MOTORS",
+   null,
+   "orange"
+  ],
+  [
+   15.3,
+   18.9,
+   "TB6612 MOTOR DRIVER",
+   null,
+   "orange"
+  ],
+  [
+   17.7,
+   18.9,
+   "TB6612 MOTOR DRIVER",
+   "CONTROLS SPEED ✓",
+   "orange"
+  ],
+  [
+   19.1,
+   22.2,
+   "2 × LI-ION BATTERY",
+   null,
+   "orange"
+  ],
+  [
+   26.6,
+   28.9,
+   "TIPS OVER ⚠",
+   null,
+   "red"
+  ],
+  [
+   28.9,
+   29.9,
+   "⏪ REWIND",
+   null,
+   "black"
+  ],
+  [
+   30.8,
+   33.6,
+   "MPU6050",
+   "GYRO SENSOR",
+   "orange"
+  ],
+  [
+   33.7,
+   36.8,
+   "FEELS EVERY TILT",
+   null,
+   "orange"
+  ],
+  [
+   36.8,
+   38.0,
+   "LEANING FORWARD ⚠",
+   null,
+   "red"
+  ],
+  [
+   38.0,
+   40.0,
+   "WHEELS CATCH IT ✓",
+   null,
+   "green"
+  ],
+  [
+   41.4,
+   44.3,
+   "STAYS UPRIGHT ✓",
+   null,
+   "green"
+  ]
+ ],
+ "keywords": {
+  "esp32": "orange",
+  "brain": "orange",
+  "bluetooth": "orange",
+  "phone": "orange",
+  "motors": "orange",
+  "side": "orange",
+  "driver": "orange",
+  "speed": "green",
+  "falls": "green",
+  "batteries": "orange",
+  "volt": "orange",
+  "3.7": "orange",
+  "power": "yellow",
+  "ground": "orange",
+  "signal": "orange",
+  "crashes": "yellow",
+  "tips": "yellow",
+  "mpu6050": "orange",
+  "gyro": "orange",
+  "sensor": "orange",
+  "tilt": "orange",
+  "hundreds": "yellow",
+  "forward?": "red",
+  "catch": "green",
+  "watch": "orange",
+  "wobbles": "yellow",
+  "itself": "green",
+  "stands": "green",
+  "build": "orange",
+  "wheels": "orange"
+ },
+ "big_tags": [
+  {
+   "t0": 20.24,
+   "t1": 22.2,
+   "text": "3.7 V",
+   "color": "yellow",
+   "x": 540,
+   "y": 330,
+   "size": 120,
+   "angle": -2
+  },
+  {
+   "t0": 23.28,
+   "t1": 25.0,
+   "text": "POWER",
+   "color": "red",
+   "x": 250,
+   "y": 330,
+   "size": 44,
+   "angle": -1.5
+  },
+  {
+   "t0": 23.88,
+   "t1": 25.0,
+   "text": "GROUND",
+   "color": "dark",
+   "x": 540,
+   "y": 330,
+   "size": 44,
+   "angle": 1
+  },
+  {
+   "t0": 24.48,
+   "t1": 25.0,
+   "text": "SIGNAL",
+   "color": "yellow",
+   "x": 830,
+   "y": 330,
+   "size": 44,
+   "angle": -1
+  }
+ ],
+ "graphs": [
+  [
+   "pwm",
+   17.6,
+   19.0
+  ],
+  [
+   "gyro",
+   33.7,
+   36.8
+  ]
+ ],
+ "follow_t": 44.35,
+ "anchors": "anchors.json",
+ "callouts": [
+  [
+   6.4,
+   10.8,
+   "esp",
+   "ESP32",
+   "orange"
+  ],
+  [
+   12.0,
+   13.8,
+   "wheel",
+   "N20 MOTOR",
+   "orange"
+  ],
+  [
+   15.5,
+   18.9,
+   "driver",
+   "TB6612",
+   "orange"
+  ],
+  [
+   19.3,
+   22.2,
+   "battery",
+   "2 × 3.7V LI-ION",
+   "orange"
+  ],
+  [
+   31.0,
+   33.6,
+   "mpu",
+   "MPU6050",
+   "orange"
+  ]
+ ]
+}

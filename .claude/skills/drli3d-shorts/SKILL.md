@@ -1,9 +1,12 @@
 ---
 name: drli3d-shorts
-description: Make a DrLi3d vertical short (YouTube Shorts / Reels / TikTok, 1080x1920, 40-80 s) in which a 3D-rendered electronics project (drone, robot, gadget) is built part by part on a workbench, with a fast voiceover, synced captions, sound design and an end call-to-action. Use when the user asks for a new DrLi3d video or short, a "build video", a video "like the reference", or wants to improve or retest one of the DrLi3d styles (v1 kinetic, v2 blueprint drone, v3 blueprint robot).
+description: History and the blueprint (V2) style of DrLi3d shorts. For new videos in the approved V1 kinetic style use the drli3d-kinetic skill instead. Make a DrLi3d vertical short (YouTube Shorts / Reels / TikTok, 1080x1920, 40-80 s) in which a 3D-rendered electronics project (drone, robot, gadget) is built part by part on a workbench, with a fast voiceover, synced captions, sound design and an end call-to-action. Use when the user asks for a new DrLi3d video or short, a "build video", a video "like the reference", or wants to improve or retest one of the DrLi3d styles (v1 kinetic, v2 blueprint drone, v3 blueprint robot).
 ---
 
 # DrLi3d shorts
+
+> **For new videos in the V1 style the user chose, use `.claude/skills/drli3d-kinetic/`** (it has the clear-label and sharp-quality fixes and the hook bank).
+> This file is the record of all three tested styles, and the reference for the V2 blueprint style.
 
 Three styles were built and tested. Each one has its own folder, with its code, script, images, voiceover,
 video and a style-guide PDF:
