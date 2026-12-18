@@ -142,6 +142,7 @@ python3 code/textures.py                                         # writes code/t
   - `quality/`: before and after shots, and the callout example.
   - `reference_video_contact_sheet.jpg`: the reference short the style came from.
 - `HOOKS.md`: the hook bank and the used-hooks log.
+- `frameworks/chained-loops-25s.md`: the user's 25 s Chained Open & Closed Loops reel framework (rules, beats, required output and audit).
 
 ## 8. Gotchas
 - bpy 5.x: `transform_apply(scale=True)` also moves objects; pass `location=False, rotation=False`.
