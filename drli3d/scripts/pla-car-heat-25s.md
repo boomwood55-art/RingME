@@ -57,7 +57,7 @@ Facts used:
   - ?3 at 0:13.5 (the twist re-opens it at 0:12.0)
   - ?4 at 0:18.5
   - ?5 at 0:22.5
-  - The largest gap is 6.5 s, from ?1 to ?2. It's covered by ✓1 closing at 0:03.5 and the red "70°C+" badge at 0:05.5, which keep the tension. If you want it under 5 s, move "most beginners blame…" up to 0:06.0.
+  - The largest gap is 5.5 s, from ?1 to ?2, just over the 5 s target. It's covered by ✓1 closing at 0:03.5 and the red "70°C+" badge at 0:05.5, which keep the tension. If you want it under 5 s, move "most beginners blame…" up to 0:06.0.
 - **(c) The twist lands at 0:11–0:13:** "Even solid… it sags" runs 0:12.0–0:13.5. ✓
 - **(d) The camera changes every 3.5 s or less:** there are 15 shots in 25.3 s, and the longest is 2.5 s. ✓
 - **Rules:**
